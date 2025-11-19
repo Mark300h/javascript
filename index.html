@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ejercicios en JavaScript</title>
+    <link rel="stylesheet" href="estilos/estilos.css" />
+  </head>
+  <body>
+    <header>salud ambiente y astronomia</header>
+    <div class="caja1">
+        <h1>Area de Salud</h1>
+      <nav>
+        <button onclick="mostrar('salud1')">Salud 1 </button>
+        <button onclick="mostrar('salud2')">Salud 2 </button>
+        <button onclick="mostrar('salud3')">Salud 3 </button>
+        <button onclick="mostrar('salud4')">Salud 4 </button>
+        <button onclick="mostrar('salud5')">Salud 5 </button>
+        <button onclick="mostrar('saludExtra')">(plus) Salud(IMC)</button>
+      </nav>
+    </div>
+    <div class="caja2">
+        <h1>Area de Medio Ambiente</h1>
+      <nav>
+        <button onclick="mostrar('amb1')">Ambiente 1</button>
+        <button onclick="mostrar('amb2')">Ambiente 2</button>
+        <button onclick="mostrar('amb3')">Ambiente 3</button>
+        <button onclick="mostrar('amb4')">Ambiente 4</button>
+        <button onclick="mostrar('amb5')">Ambiente 5</button>
+        <button onclick="mostrar('ambExtra')">(plus) Ambiente(CO₂)</button>
+      </nav>
+    </div>
+    <div class="caja3">
+        <h1>Area de astronomia</h1>
+      <nav>
+        <button onclick="mostrar('astro1')">Astronomía 1</button>
+        <button onclick="mostrar('astro2')">Astronomía 2</button>
+        <button onclick="mostrar('astro3')">Astronomía 3</button>
+        <button onclick="mostrar('astro4')">Astronomía 4</button>
+        <button onclick="mostrar('astro5')">Astronomía 5</button>
+        <button onclick="mostrar('astroExtra')">(plus) Astronomía (Años luz)</button>
+      </nav>
+    </div>
+
+    <!-- ======================= ÁREA DE SALUD ======================= -->
+
+    <section id="salud1">
+      <h2>1. Clasificación de presión arterial</h2>
+      Sistólica: <input id="sis" /> Diastólica: <input id="dia" />
+      <button onclick="presion()">Clasificar</button>
+      <div class="resultado" id="r1"></div>
+    </section>
+
+    <section id="salud2">
+      <h2>2. Registro de temperatura</h2>
+      Cantidad de pacientes: <input id="pacTemp" />
+      <button onclick="temperaturas()">Registrar</button>
+      <div class="resultado" id="r2"></div>
+    </section>
+
+    <section id="salud3">
+      <h2>3. Contar pacientes con fiebre</h2>
+      <button onclick="fiebre()">Ingresar temperaturas</button>
+      <div class="resultado" id="r3"></div>
+    </section>
+
+    <section id="salud4">
+      <h2>4. Triage </h2>
+      Código (1-4): <input id="tri" />
+      <button onclick="triage()">Clasificar</button>
+      <div class="resultado" id="r4"></div>
+    </section>
+
+    <section id="salud5">
+      <h2>5. Saturación SpO2</h2>
+      <button onclick="saturacion()">Registrar SpO2</button>
+      <div class="resultado" id="r5"></div>
+    </section>
+    <section id="saludExtra">
+      <h2>Extra Salud – Cálculo de IMC</h2>
+      Peso (kg): <input id="peso" /> Altura (m): <input id="altura" />
+      <button onclick="imc()">Calcular IMC</button>
+      <div class="resultado" id="rsExtra"></div>
+    </section>
+
+    <!-- ======================= MEDIO AMBIENTE ======================= -->
+
+    <section id="amb1">
+      <h2>1. Calidad de aire</h2>
+      AQI: <input id="aqi" />
+      <button onclick="aire()">Clasificar</button>
+      <div class="resultado" id="ra1"></div>
+    </section>
+
+    <section id="amb2">
+      <h2>2. Ruido ambiental</h2>
+      Cant. mediciones: <input id="ruidoCant" />
+      <button onclick="ruido()">Registrar</button>
+      <div class="resultado" id="ra2"></div>
+    </section>
+
+    <section id="amb3">
+      <h2>3. Focos de calor)</h2>
+      <button onclick="calor()">Registrar temperaturas</button>
+      <div class="resultado" id="ra3"></div>
+    </section>
+
+    <section id="amb4">
+      <h2>4. Tipo de residuo </h2>
+      Código 1-4: <input id="res" />
+      <button onclick="residuo()">Clasificar</button>
+      <div class="resultado" id="ra4"></div>
+    </section>
+
+    <section id="amb5">
+      <h2>5. Niveles del río</h2>
+      <button onclick="rio()">Registrar niveles</button>
+      <div class="resultado" id="ra5"></div>
+    </section>
+    <section id="ambExtra">
+      <h2>Extra Ambiente – Huella de Carbono</h2>
+      Consumo eléctrico mensual (kWh): <input id="kwh" />
+      <button onclick="carbono()">Calcular CO₂</button>
+      <div class="resultado" id="raExtra"></div>
+    </section>
+
+    <!-- ======================= ASTRONOMÍA ======================= -->
+
+    <section id="astro1">
+      <h2>1. Brillo estelar </h2>
+      Magnitud: <input id="mag" />
+      <button onclick="brillo()">Clasificar</button>
+      <div class="resultado" id="as1"></div>
+    </section>
+
+    <section id="astro2">
+      <h2>2. Distancias planetas </h2>
+      Cantidad: <input id="distCant" />
+      <button onclick="distancias()">Registrar</button>
+      <div class="resultado" id="as2"></div>
+    </section>
+
+    <section id="astro3">
+      <h2>3. Cráteres lunares </h2>
+      <button onclick="crateres()">Registrar cráteres</button>
+      <div class="resultado" id="as3"></div>
+    </section>
+
+    <section id="astro4">
+      <h2>4. Cuerpo celeste </h2>
+      Código 1-5: <input id="cel" />
+      <button onclick="cuerpo()">Identificar</button>
+      <div class="resultado" id="as4"></div>
+    </section>
+
+    <section id="astro5">
+      <h2>5. Niveles de luz</h2>
+      <button onclick="luz()">Registrar luz</button>
+      <div class="resultado" id="as5"></div>
+    </section>
+    <section id="astroExtra">
+      <h2>Extra Astronomía – Años luz a km</h2>
+      Años luz: <input id="ly" />
+      <button onclick="convertirLy()">Convertir</button>
+      <div class="resultado" id="asExtra"></div>
+    </section>
+    <script src="javascript/escrip.js"></script>
+  </body>
+</html>
